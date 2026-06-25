@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FitVend · Business Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- FALLBACK: vendor/pretext.js missing, using CDN -->
+<script type="module">
+import { prepare, layout } from 'https://esm.sh/@chenglou/pretext'
+window.Pretext = { prepare, layout }
+</script>
+
+<style>
+/* ========== RESET & BASE ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #F5F5F2;
+  --paper: #E9E9E3;
+  --ink: #111111;
+  --muted: #5C5C58;
+  --muted-light: #9A9A94;
+  --dark: #1C1C1C;
+  --yellow: #F4EA2A;
+  --yellow-dim: rgba(244, 234, 42, 0.15);
+  --line: rgba(17, 17, 17, 0.08);
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.55s;
+  --r: 20px;
+  --slide-padding: clamp(1.5rem, 4vw, 4rem);
+  --content-gap: clamp(0.75rem, 1.5vw, 2rem);
+  --block-gap: clamp(0.5rem, 1vw, 1rem);
+  --title-size: clamp(2.5rem, 6.5vw, 5rem);
+  --h2-size: clamp(1.5rem, 3.5vw, 3rem);
+  --body-size: clamp(0.75rem, 1.1vw, 1rem);
+  --small-size: clamp(0.6rem, 0.7vw, 0.75rem);
+}
+
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--yellow); color: var(--ink); }
+
+/* ========== SLIDE BASE ========== */
+.slide {
+  width: 100vw; height: 100vh; height: 100dvh;
+  overflow: hidden;
+  scroll-snap-align: start;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.slide-content {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  max-height: 100%; overflow: hidden;
+  padding: var(--slide-padding);
+}
+
+/* ========== CHROME ========== */
+.progress-bar {
+  position: fixed; top: 0; left: 0;
+  z-index: 1000;
+  height: clamp(2px, 0.3vh, 3px);
+  width: 0%;
+  background: var(--yellow);
+  transition: width 0.4s var(--ease);
+}
+.slide-counter {
+  position: fixed;
+  right: clamp(14px, 2vw, 28px);
+  bottom: clamp(12px, 2vh, 24px);
+  z-index: 1000;
+  font-size: var(--small-size);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--muted-light);
+  font-variant-numeric: tabular-nums;
+}
+.slide-nav {
+  position: fixed;
+  right: clamp(8px, 1vw, 14px);
+  top: 50%; transform: translateY(-50%);
+  z-index: 1000;
+  display: flex; flex-direction: column;
+  gap: clamp(5px, 0.7vh, 8px);
+}
+.slide-nav-dot {
+  width: clamp(6px, 0.55vw, 8px);
+  height: clamp(6px, 0.55vw, 8px);
+  border-radius: 50%;
+  background: rgba(17, 17, 17, 0.1);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+.slide-nav-dot.active { background: var(--yellow); transform: scale(1.35); }
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h1 { font-size: var(--title-size); }
+h2 { font-size: var(--h2-size); max-width: 20ch; }
+h3 { font-size: clamp(0.9rem, 1.2vw, 1.1rem); font-weight: 700; letter-spacing: -0.01em; }
+.lede {
+  font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 44ch;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: var(--small-size);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 0.2em 0.55em;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: var(--small-size);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge--outline {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.8);
+}
+.tag {
+  display: inline-flex; align-self: flex-start;
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  font-size: clamp(0.5rem, 0.55vw, 0.6rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(17,17,17,0.07);
+}
+.block--dark .tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+.block--yellow .tag { background: rgba(17,17,17,0.12); }
+
+/* ========== REVEAL ANIMATIONS ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(clamp(8px, 1.2vh, 16px));
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.slide.active .reveal { opacity: 1; transform: translateY(0); }
+.reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.15s; }
+.reveal:nth-child(4) { transition-delay: 0.2s; }
+.reveal:nth-child(5) { transition-delay: 0.25s; }
+.reveal-d1 { transition-delay: 0.12s; }
+.reveal-d2 { transition-delay: 0.22s; }
+.reveal-d3 { transition-delay: 0.32s; }
+.reveal-d4 { transition-delay: 0.42s; }
+
+/* ========== MASTHEAD ========== */
+.masthead {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: clamp(0.35rem, 0.6vh, 0.55rem);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.masthead-brand {
+  font-size: var(--small-size);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+.masthead-meta {
+  display: flex; gap: clamp(0.4rem, 0.8vw, 0.85rem);
+  align-items: center;
+  font-size: clamp(0.5rem, 0.58vw, 0.65rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+.masthead-meta strong {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--yellow);
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+}
+
+/* ========== FRAME ========== */
+.frame {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: flex; flex-direction: column;
+  gap: var(--content-gap);
+  max-height: 100%; min-height: 0;
+}
+
+/* ========== BLOCKS / CARDS ========== */
+.block {
+  border-radius: var(--r);
+  padding: clamp(0.7rem, 1.2vw, 1.25rem);
+  display: flex; flex-direction: column;
+  gap: clamp(0.25rem, 0.4vh, 0.4rem);
+  min-height: 0;
+}
+.block--yellow { background: var(--yellow); color: var(--ink); }
+.block--dark { background: var(--dark); color: #fff; }
+.block--paper { background: var(--paper); }
+.block--white { background: #fff; border: 1px solid var(--line); }
+.block--soft { background: #EFEFEA; }
+.block-label {
+  font-size: var(--small-size);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.block-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.05vw, 1rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.block-body {
+  font-size: clamp(0.68rem, 0.82vw, 0.85rem);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.block--dark .block-body { color: rgba(255,255,255,0.6); }
+.block--yellow .block-body { color: rgba(17,17,17,0.6); }
+.block-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  margin-top: auto;
+  font-variant-numeric: tabular-nums;
+}
+.block--dark .block-num { color: #fff; }
+
+/* ========== QUAD (4 cards) ========== */
+.quad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--block-gap);
+  min-height: 0;
+}
+@media (max-width: 720px) { .quad { grid-template-columns: 1fr 1fr; } }
+.quad .block {
+  min-height: clamp(110px, 18vh, 200px);
+}
+
+/* ========== SPLIT (2 cols) ========== */
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--content-gap);
+  align-items: center;
+  flex: 1; min-height: 0;
+}
+@media (min-width: 700px) {
+  .split { grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); }
+  .split--flip { grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); }
+  .split--flip .split-media { order: 2; }
+}
+.split-copy { display: flex; flex-direction: column; gap: clamp(0.5rem, 0.8vh, 0.75rem); }
+.split-media {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border-radius: var(--r);
+  min-height: clamp(140px, 28vh, 300px);
+  overflow: hidden;
+}
+.split-media--dark { background: var(--dark); }
+
+/* ========== SCENARIOS (3 cards) ========== */
+.scenarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--block-gap);
+  flex: 1; align-items: stretch; min-height: 0;
+}
+@media (max-width: 600px) { .scenarios { grid-template-columns: 1fr; } }
+.scenario .pct {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-top: auto;
+}
+.scenario--real { outline: 2px solid var(--yellow); outline-offset: -2px; }
+.scenario .rev {
+  font-size: clamp(0.9rem, 1.3vw, 1.15rem);
+  font-weight: 700;
+}
+
+/* ========== SHELF (products) ========== */
+.shelf {
+  display: flex; flex-direction: column;
+  gap: clamp(0.4rem, 0.8vh, 0.65rem);
+  flex: 1; min-height: 0;
+}
+.shelf-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--block-gap);
+}
+@media (max-width: 700px) { .shelf-row { grid-template-columns: 1fr 1fr; } }
+.shelf-row--duo { grid-template-columns: 1fr 1fr; max-width: min(100%, 520px); }
+.sku { padding: clamp(0.5rem, 0.8vw, 0.75rem); }
+.sku .price {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 800;
+  margin-top: auto;
+}
+.bundle--hero { border: 2px solid var(--yellow); }
+
+/* ========== OPS 2x2 ========== */
+.ops {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--block-gap);
+  flex: 1; min-height: 0; align-content: center;
+}
+@media (max-width: 520px) { .ops { grid-template-columns: 1fr; } }
+.ops .block p {
+  font-size: clamp(0.65rem, 0.8vw, 0.82rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ========== TIMELINE ========== */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--block-gap);
+  flex: 1; align-items: stretch; min-height: 0;
+}
+@media (max-width: 720px) { .timeline { grid-template-columns: 1fr 1fr; } }
+.step .step-n {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.2;
+  margin-top: auto;
+}
+.step .mo { font-weight: 700; font-size: clamp(0.75rem, 0.9vw, 0.88rem); }
+.step .desc {
+  font-size: clamp(0.65rem, 0.78vw, 0.8rem);
+  line-height: 1.4;
+  color: var(--muted);
+}
+.block--dark .step .desc { color: rgba(255,255,255,0.55); }
+
+/* ========== PARTNERSHIP MODEL ========== */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--block-gap);
+  flex: 1; min-height: 0; align-content: center;
+}
+@media (max-width: 640px) { .flow { grid-template-columns: 1fr; } }
+.flow-card { padding: clamp(1rem, 1.5vw, 1.5rem); }
+.flow-card .flow-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.flow-card .flow-note {
+  font-size: clamp(0.55rem, 0.65vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-top: clamp(0.5rem, 0.8vh, 0.7rem);
+}
+.flow-arrow {
+  font-family: var(--font-display);
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-top: 0.25em;
+}
+.flow-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--block-gap);
+  margin-top: var(--block-gap);
+}
+.flow-metric .fm-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.flow-metric .fm-label {
+  font-size: var(--small-size);
+  color: var(--muted);
+  margin-top: 0.2em;
+}
+
+/* ========== CTA ========== */
+.cta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--content-gap);
+  flex: 1; align-content: center;
+}
+@media (min-width: 768px) {
+  .cta { grid-template-columns: 1.1fr 1fr; align-items: center; }
+}
+.cta-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--block-gap);
+}
+@media (max-width: 520px) { .cta-cards { grid-template-columns: 1fr; } }
+
+/* ========== REVENUE HIGHLIGHT ========== */
+.revenue-highlight {
+  background: var(--dark);
+  color: #fff;
+  border-radius: var(--r);
+  padding: clamp(1rem, 1.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.3rem, 0.5vh, 0.5rem);
+}
+.revenue-highlight .big-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+.revenue-highlight .big-number .accent { color: var(--yellow); }
+.revenue-highlight .sub {
+  color: rgba(255,255,255,0.5);
+  font-size: clamp(0.68rem, 0.85vw, 0.85rem);
+  line-height: 1.4;
+}
+.revenue-highlight .sub strong { color: rgba(255,255,255,0.85); }
+
+/* ========== BULLETS ========== */
+ul.bullets {
+  list-style: none;
+  display: flex; flex-direction: column;
+  gap: clamp(0.35rem, 0.6vh, 0.5rem);
+}
+ul.bullets li {
+  position: relative;
+  padding-left: 1.1em;
+  font-size: clamp(0.72rem, 0.85vw, 0.85rem);
+  line-height: 1.45;
+  color: var(--muted);
+}
+ul.bullets li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.55em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+/* ========== DARK SLIDE OVERRIDE ========== */
+.slide--dark {
+  background: var(--dark);
+  color: #fff;
+}
+.slide--dark .masthead { border-bottom-color: rgba(255,255,255,0.08); }
+.slide--dark .masthead-brand { color: rgba(255,255,255,0.3); }
+.slide--dark .masthead-meta { color: rgba(255,255,255,0.3); }
+.slide--dark .masthead-meta strong { color: var(--ink); background: var(--yellow); }
+.slide--dark h1, .slide--dark h2 { color: #fff; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  :root { --slide-padding: clamp(1rem, 5vw, 1.5rem); --r: 16px; }
+  .quad { grid-template-columns: 1fr 1fr; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+}
+@media (max-height: 700px) {
+  :root {
+    --slide-padding: clamp(0.75rem, 3vw, 2rem);
+    --title-size: clamp(2rem, 5vw, 3rem);
+    --h2-size: clamp(1.2rem, 2.8vw, 2rem);
+  }
+}
+@media (max-height: 600px) {
+  :root { --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem); --r: 14px; }
+  .slide-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ========== DECORATIVE CORNER ========== */
+.slide::before {
+  content: "";
+  position: absolute;
+  top: clamp(3px, 0.3vh, 4px);
+  right: var(--slide-padding);
+  width: clamp(48px, 8vw, 72px);
+  height: 3px;
+  background: var(--yellow);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  z-index: 2;
+}
+.slide.active::before { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<div class="slide-counter" id="counter">01 / 09</div>
+<div class="slide-nav" id="slideNav"></div>
+
+<div class="deck" id="deck">
+
+<!-- ============================================================ -->
+<!-- SLIDE 0 — HERO                                               -->
+<!-- ============================================================ -->
+<div class="slide active" data-slide="0">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>вендинг × косметика</span>
+          <strong>июнь 2026</strong>
+          <span>01 / 09</span>
+        </div>
+      </header>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:var(--content-gap);align-content:center;flex:1;min-height:0">
+        <div class="reveal">
+          <span class="badge">новая категория для ваших автоматов</span>
+          <h1 style="margin-top:clamp(0.6rem,1.2vh,1rem);max-width:18ch">
+            Как заработать<br>
+            <span style="color:var(--muted-light);font-weight:500">на сценарии</span><br>
+            после тренировки
+          </h1>
+          <p class="lede" style="margin-top:0.65em">
+            DDX уже на месте. 151 клуб, 800 000 активных клиентов.
+            Добавляем релевантную категорию в ваши автоматы —<br>
+            без новой инфраструктуры.
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--block-gap)" class="reveal reveal-d1">
+          <div class="block block--yellow">
+            <span class="block-num">750</span>
+            <span class="block-body">посещений в день на зрелый клуб</span>
+          </div>
+          <div class="block block--white">
+            <span class="block-num">151</span>
+            <span class="block-body">клуб в сети DDX</span>
+          </div>
+          <div class="block block--dark">
+            <span class="block-num">800k</span>
+            <span class="block-body">активных клиентов — ваша аудитория</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Главная","script":"FitVend — новая категория косметики в ваших автоматах. Трафик DDX уже есть.","notes":["750 посещений/день","151 клуб","800k база"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 1 — КОНТЕКСТ: что уже есть                             -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="1">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>ваш актив</span>
+          <strong>июнь 2026</strong>
+          <span>02 / 09</span>
+        </div>
+      </header>
+      <h2 class="reveal">
+        У вашего автомата уже есть то,<br>
+        за что платят дорого
+      </h2>
+      <div class="quad reveal reveal-d1">
+        <div class="block block--yellow">
+          <span class="block-label">Актив 1</span>
+          <span class="block-body">готовый трафик в каждой точке</span>
+          <span class="block-num">~750</span>
+        </div>
+        <div class="block block--white">
+          <span class="block-label">Актив 2</span>
+          <span class="block-body">сеть из 151 клуба</span>
+          <span class="block-num">×151</span>
+        </div>
+        <div class="block block--dark">
+          <span class="block-label">Актив 3</span>
+          <span class="block-body">платёжеспособная аудитория</span>
+          <span class="block-num">800k</span>
+        </div>
+        <div class="block block--soft">
+          <span class="block-label">Актив 4</span>
+          <span class="block-body">момент покупки «после душа»</span>
+          <span class="block-num">Душ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Активы","script":"У FitVend уже есть трафик, масштаб, аудитория и момент покупки.","notes":["Трафик ~750/день","×151 клуб","800k база","Момент — душ"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2 — КОНЦЕПЦИЯ                                          -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="2">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>концепция</span>
+          <strong>июнь 2026</strong>
+          <span>03 / 09</span>
+        </div>
+      </header>
+      <div class="split">
+        <div class="split-copy reveal">
+          <span class="eyebrow">DDX NEO SPA</span>
+          <h2 style="margin-top:0.2em">
+            Urban wellness линейка<br>
+            после тренировки
+          </h2>
+          <p class="lede">
+            Компактная косметика 50 мл — под импульсную покупку в автомате.
+            Мягкие формулы, премиальное позиционирование.
+            Решает реальную потребность: после нагрузки кожа и волосы
+            в стрессе.
+          </p>
+          <div style="display:flex;gap:var(--block-gap);margin-top:clamp(0.5rem,0.8vh,0.75rem)">
+            <div class="block block--yellow" style="flex:1">
+              <span class="block-title">4 SKU + 2 набора</span>
+              <span class="block-body">гель, шампунь, бальзам, лосьон</span>
+            </div>
+            <div class="block block--white" style="flex:1">
+              <span class="block-title">Цена: 199–549 ₽</span>
+              <span class="block-body">средний чек ~370 ₽</span>
+            </div>
+          </div>
+        </div>
+        <div class="split-media split-media--dark reveal reveal-d1">
+          <div style="color:rgba(255,255,255,0.08);font-size:clamp(4rem,10vw,8rem);font-weight:800;font-family:var(--font-display);text-align:center;line-height:1">
+            NEO<br>SPA
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Концепция","script":"DDX NEO SPA — компактная косметика 50 мл для продажи в автоматах после тренировки.","notes":["4 SKU + 2 набора","199–549 ₽","Импульсная покупка"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 3 — АССОРТИМЕНТ                                        -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="3">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>ассортимент</span>
+          <strong>июнь 2026</strong>
+          <span>04 / 09</span>
+        </div>
+      </header>
+      <h2 class="reveal" style="max-width:28ch">
+        Короткая полка — понятный выбор —<br>
+        выше конверсия
+      </h2>
+      <div class="shelf reveal reveal-d1">
+        <span class="eyebrow">Одиночные SKU</span>
+        <div class="shelf-row">
+          <div class="block block--soft sku">
+            <span class="tag">SKU</span>
+            <h4>Гель для душа</h4>
+            <span class="price">199 ₽</span>
+          </div>
+          <div class="block block--soft sku">
+            <span class="tag">SKU</span>
+            <h4>Шампунь</h4>
+            <span class="price">199 ₽</span>
+          </div>
+          <div class="block block--soft sku">
+            <span class="tag">SKU</span>
+            <h4>Бальзам</h4>
+            <span class="price">219 ₽</span>
+          </div>
+          <div class="block block--soft sku">
+            <span class="tag">SKU</span>
+            <h4>Лосьон</h4>
+            <span class="price">219 ₽</span>
+          </div>
+        </div>
+        <span class="eyebrow">Наборы — выше средний чек</span>
+        <div class="shelf-row shelf-row--duo">
+          <div class="block block--yellow sku bundle--hero">
+            <span class="tag">Набор</span>
+            <h4>«Старт»</h4>
+            <span class="block-body">гель + шампунь</span>
+            <span class="price">369 ₽</span>
+          </div>
+          <div class="block block--white sku">
+            <span class="tag">Набор</span>
+            <h4>«Уход»</h4>
+            <span class="block-body">шампунь + бальзам + лосьон</span>
+            <span class="price">549 ₽</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Ассортимент","script":"4 SKU и 2 набора. Короткая полка — простой выбор.","notes":["4 понятных SKU","Наборы растят чек","Удобно для автомата"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 4 — ЭКОНОМИКА FITVEND                                  -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="4">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>экономика</span>
+          <strong>июнь 2026</strong>
+          <span>05 / 09</span>
+        </div>
+      </header>
+      <h2 class="reveal">
+        Выручка с одной точки — даже при минимальной конверсии
+      </h2>
+      <p class="lede reveal reveal-d1">
+        База: ~750 посещений/день · средний чек ~370 ₽
+      </p>
+      <div class="scenarios reveal reveal-d2">
+        <div class="block block--soft scenario">
+          <span class="tag">пессимизм</span>
+          <span class="block-body">~7–8 покупок/день</span>
+          <span class="rev">78 тыс ₽/мес</span>
+          <span class="pct">1%</span>
+        </div>
+        <div class="block block--white scenario scenario--real">
+          <span class="tag">реализм</span>
+          <span class="block-body">~14–15 покупок/день</span>
+          <span class="rev">156 тыс ₽/мес</span>
+          <span class="pct">2%</span>
+        </div>
+        <div class="block block--yellow scenario">
+          <span class="tag">оптимизм</span>
+          <span class="block-body">~21–23 покупок/день</span>
+          <span class="rev">234 тыс ₽/мес</span>
+          <span class="pct">3%</span>
+        </div>
+      </div>
+
+      <div class="revenue-highlight reveal reveal-d3">
+        <span class="eyebrow" style="color:rgba(255,255,255,0.3)">Масштабирование на сеть</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--block-gap)">
+          <div>
+            <div class="big-number">4,7 <span class="accent">млн</span></div>
+            <div class="sub">пессимизм · 5 клубов</div>
+          </div>
+          <div>
+            <div class="big-number">28 <span class="accent">млн</span></div>
+            <div class="sub">реализм · 15 клубов</div>
+          </div>
+          <div>
+            <div class="big-number">98 <span class="accent">млн</span></div>
+            <div class="sub">оптимизм · 35 клубов</div>
+          </div>
+        </div>
+        <div class="sub" style="margin-top:clamp(0.3rem,0.5vh,0.5rem)">
+          выручка в год — ваш доход после вычета себестоимости и комиссий
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Экономика","script":"Выручка с одной точки и масштабирование. FitVend получает основной доход.","notes":["78–234 тыс/мес с клуба","4.7–98 млн/год на сеть","Реализм: 28 млн/год"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 5 — ПАРТНЁРСКАЯ МОДЕЛЬ                                 -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="5">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>партнёрская модель</span>
+          <strong>июнь 2026</strong>
+          <span>06 / 09</span>
+        </div>
+      </header>
+      <h2 class="reveal">
+        FitVend — центр модели.<br>
+        <span style="font-weight:500;color:var(--muted-light)">DDX — партнёр на месте.</span>
+      </h2>
+
+      <div class="flow">
+        <!-- BASE MODEL -->
+        <div class="block block--white flow-card reveal reveal-d1">
+          <span class="badge" style="margin-bottom:0.4em">Базовая модель</span>
+          <div class="flow-title">
+            FitVend<br>
+            <span style="font-weight:500;font-size:0.7em;color:var(--muted)">
+              получает основную выручку
+            </span>
+          </div>
+          <div class="flow-metrics">
+            <div class="flow-metric">
+              <div class="fm-num">~90%</div>
+              <div class="fm-label">дохода — FitVend</div>
+            </div>
+            <div class="flow-metric">
+              <div class="fm-num">~5–7%</div>
+              <div class="fm-label">комиссия DDX за площадку</div>
+            </div>
+          </div>
+          <div class="flow-note">без бренда DDX на продукте</div>
+        </div>
+
+        <!-- BRAND LICENSING MODEL -->
+        <div class="block block--dark flow-card reveal reveal-d2">
+          <span class="badge badge--outline" style="margin-bottom:0.4em">С брендом DDX</span>
+          <div class="flow-title" style="color:#fff">
+            FitVend + бренд<br>
+            <span style="font-weight:500;font-size:0.7em;color:rgba(255,255,255,0.4)">
+              комиссия DDX растёт
+            </span>
+          </div>
+          <div class="flow-metrics">
+            <div class="flow-metric">
+              <div class="fm-num" style="color:#fff">~80%</div>
+              <div class="fm-label" style="color:rgba(255,255,255,0.5)">дохода — FitVend</div>
+            </div>
+            <div class="flow-metric">
+              <div class="fm-num" style="color:var(--yellow)">~15–20%</div>
+              <div class="fm-label" style="color:rgba(255,255,255,0.5)">роялти DDX за бренд</div>
+            </div>
+          </div>
+          <div class="flow-note" style="color:rgba(255,255,255,0.3)">
+            но конверсия выше — бренд работает
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-d3" style="display:flex;gap:var(--block-gap);flex-wrap:wrap">
+        <div class="block block--soft" style="flex:1">
+          <span class="block-title">Без бренда DDX</span>
+          <span class="block-body">продукт как NEO SPA — DDX получает только за размещение</span>
+        </div>
+        <div class="block block--yellow" style="flex:1">
+          <span class="block-title">С брендом DDX</span>
+          <span class="block-body">DDX NEO SPA — премиум-позиционирование + выше конверсия</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Партнёрская модель","script":"FitVend — центр. DDX получает комиссию за площадку, которая растёт при лицензировании бренда.","notes":["Без бренда: 90% FitVend","С брендом: 80% FitVend","DDX: 5–7% → 15–20%"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6 — ОПЕРАЦИОННАЯ МОДЕЛЬ                                -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="6">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>операционная модель</span>
+          <strong>июнь 2026</strong>
+          <span>07 / 09</span>
+        </div>
+      </header>
+      <h2 class="reveal" style="max-width:30ch">
+        Мы берём продукт и логистику.<br>
+        Вы даёте автомат. DDX — локацию.
+      </h2>
+      <p class="lede reveal reveal-d1">
+        Зоны ответственности без пересечений. FitVend не вкладывается
+        в производство — только предоставляет полку.
+      </p>
+      <div class="ops reveal reveal-d2">
+        <div class="block block--yellow">
+          <span class="tag">Продукт</span>
+          <p><strong>ФитоФарм (мы):</strong> разработка рецептур, производство, упаковка, брендинг. Полный цикл «под ключ».</p>
+        </div>
+        <div class="block block--white">
+          <span class="tag">Логистика</span>
+          <p><strong>ФитоФарм (мы):</strong> доставка до автоматов, пополнение полки, замена ассортимента.</p>
+        </div>
+        <div class="block block--white">
+          <span class="tag">Продажи</span>
+          <p><strong>FitVend (вы):</strong> действующий автомат в точке, транзакции, отчёты по продажам.</p>
+        </div>
+        <div class="block block--dark">
+          <span class="tag">Площадка</span>
+          <p><strong>DDX:</strong> локация в клубе, трафик. Опционально — бренд и медиаподдержка.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Операционная модель","script":"ФитоФарм — продукт и логистика. FitVend — автомат. DDX — локация.","notes":["Продукт — ФитоФарм","Автомат — FitVend","Локация — DDX"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7 — ROADMAP                                            -->
+<!-- ============================================================ -->
+<div class="slide" data-slide="7">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand">FitVend · Business Proposal</span>
+        <div class="masthead-meta">
+          <span>план запуска</span>
+          <strong>июнь 2026</strong>
+          <span>08 / 09</span>
+        </div>
+      </header>
+      <div style="display:flex;align-items:baseline;gap:0.75em;flex-wrap:wrap">
+        <h2 class="reveal">
+          От согласия до продаж — 3 месяца
+        </h2>
+        <span class="badge reveal">быстрый старт</span>
+      </div>
+      <div class="timeline reveal reveal-d1">
+        <div class="block block--yellow step">
+          <span class="mo">1-й месяц</span>
+          <span class="desc">Согласование пилота<br>Список 3–5 клубов<br>Подписание с DDX</span>
+          <span class="step-n">01</span>
+        </div>
+        <div class="block block--soft step">
+          <span class="mo">2-й месяц</span>
+          <span class="desc">Первая партия<br>Расстановка в автоматах<br>Медиаматериалы</span>
+          <span class="step-n">02</span>
+        </div>
+        <div class="block block--white step">
+          <span class="mo">3-й месяц</span>
+          <span class="desc">Старт продаж<br>Сбор данных<br>Анализ конверсии</span>
+          <span class="step-n">03</span>
+        </div>
+        <div class="block block--dark step">
+          <span class="mo">Дальше</span>
+          <span class="desc" style="color:rgba(255,255,255,0.5)">Подтверждение модели →<br>Масштабирование на сеть<br>Маркетплейсы</span>
+          <span class="step-n">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"Роадмап","script":"Пилот за 3 месяца. Решение на данных.","notes":["Месяц 1: согласование","Месяц 2: производство","Месяц 3: старт","Дальше: масштаб"]}
+  </script>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 8 — CTA                                                -->
+<!-- ============================================================ -->
+<div class="slide slide--dark" data-slide="8">
+  <div class="slide-content">
+    <div class="frame">
+      <header class="masthead reveal">
+        <span class="masthead-brand" style="color:rgba(255,255,255,0.3)">FitVend · Business Proposal</span>
+        <div class="masthead-meta" style="color:rgba(255,255,255,0.3)">
+          <span>next step</span>
+          <strong>июнь 2026</strong>
+          <span>09 / 09</span>
+        </div>
+      </header>
+      <div class="cta">
+        <div class="reveal">
+          <h1>
+            Начнём с пилота<br>
+            на 3–5 клубах
+          </h1>
+          <p class="lede" style="margin-top:0.65em;color:rgba(255,255,255,0.55)">
+            Проверить дополнительную выручку на действующей точке —<br>
+            быстро, без сложной интеграции, без вложений в продукт.
+          </p>
+        </div>
+        <div class="cta-cards reveal reveal-d1">
+          <div class="block block--yellow">
+            <span class="tag">Пилот</span>
+            <h4>Что фиксируем</h4>
+            <ul class="bullets">
+              <li>списки пилотных клубов</li>
+              <li>ассортимент 4–6 SKU</li>
+              <li>метрики: конверсия, чек</li>
+            </ul>
+          </div>
+          <div class="block block--white">
+            <span class="tag">Контакт</span>
+            <div style="display:flex;flex-direction:column;gap:0.3em;font-size:clamp(0.75rem,0.9vw,0.9rem);line-height:1.4">
+              <strong style="color:var(--ink);font-weight:700">Когтев Руслан</strong>
+              <span style="color:var(--ink)">+7 (983) 392-52-44</span>
+              <a href="https://wowbae.t.me" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px">@wowbae</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="slide-notes">
+    {"title":"CTA","script":"Предлагаем пилот на 3–5 клубах. Минимальные риски — реальные данные.","notes":["Пилот 3–5 клубов","Минимум вложений","Решение по данным"]}
+  </script>
+</div>
+
+</div><!-- /deck -->
+
+<script>
+/* ========== NAVIGATION ========== */
+var slides = document.querySelectorAll('.slide');
+var current = 0;
+var total = slides.length;
+var pBar = document.getElementById('progress');
+var ctr = document.getElementById('counter');
+var nav = document.getElementById('slideNav');
+
+function buildDots() {
+  if (!nav) return;
+  for (var i = 0; i < total; i++) {
+    (function(idx) {
+      var d = document.createElement('div');
+      d.className = 'slide-nav-dot' + (idx === 0 ? ' active' : '');
+      d.addEventListener('click', function() { goTo(idx); });
+      nav.appendChild(d);
+    })(i);
+  }
+}
+
+function updateUI() {
+  if (pBar) pBar.style.width = ((current + 1) / total) * 100 + '%';
+  if (ctr)
+    ctr.textContent =
+      String(current + 1).padStart(2, '0') +
+      ' / ' +
+      String(total).padStart(2, '0');
+  document.querySelectorAll('.slide-nav-dot').forEach(function(d, i) {
+    d.classList.toggle('active', i === current);
+  });
+}
+
+function setActive(i) {
+  slides.forEach(function(s, j) { s.classList.toggle('active', j === i); });
+}
+
+function goTo(i) {
+  if (i < 0 || i >= total || i === current) return;
+  current = i;
+  setActive(current);
+  slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateUI();
+  showSpeakerNotes(current);
+}
+
+function next() { goTo(current + 1); }
+function prev() { goTo(current - 1); }
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+    e.preventDefault(); next();
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault(); prev();
+  }
+  if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+});
+
+var touchStart = 0;
+document.addEventListener('touchstart', function(e) {
+  touchStart = e.touches[0].clientX;
+});
+document.addEventListener('touchend', function(e) {
+  var diff = touchStart - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) { diff > 0 ? next() : prev(); }
+});
+
+var wheelCooldown = false;
+document.addEventListener('wheel', function(e) {
+  if (wheelCooldown) return;
+  wheelCooldown = true;
+  setTimeout(function() { wheelCooldown = false; }, 600);
+  if (e.deltaY > 0 || e.deltaX > 0) next();
+  else prev();
+}, { passive: true });
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var idx = Number(entry.target.getAttribute('data-slide'));
+      if (!Number.isNaN(idx) && idx !== current) {
+        current = idx;
+        setActive(current);
+        updateUI();
+        showSpeakerNotes(current);
+      }
+    }
+  });
+}, { threshold: 0.65 });
+slides.forEach(function(s) { observer.observe(s); });
+
+function showSpeakerNotes(index) {
+  var slide = slides[index];
+  if (!slide) return;
+  var el = slide.querySelector('script.slide-notes');
+  console.clear();
+  if (!el) return;
+  try {
+    var n = JSON.parse(el.textContent);
+    console.log('%cSlide ' + (index + 1) + '/' + total + ': ' + (n.title || ''),
+      'font-size:15px;font-weight:700;color:#111;');
+    if (n.script)
+      console.log('%c' + n.script,
+        'font-size:13px;color:#5c5c58;line-height:1.55;');
+    if (n.notes && n.notes.length)
+      n.notes.forEach(function(t) {
+        console.log('%c  • ' + t, 'font-size:12px;color:#9a9a94;');
+      });
+  } catch(err) {}
+}
+
+buildDots();
+setActive(0);
+updateUI();
+setTimeout(function() { showSpeakerNotes(0); }, 400);
+</script>
+</body>
+</html>
